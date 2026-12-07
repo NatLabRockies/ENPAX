@@ -1,6 +1,11 @@
 """
 solar_bess.py — Modeled Market Price Utility-Scale PV System Cost Model (PVSCM)
 
+Note on ESS installation labor (Dec 2026):
+    ESS installation labor is updated from 2.15 to 0.215 hr/kWh-cap, as a correction
+    the original assumption and after discussion with researchers that created the
+    cost model.
+
 Based on:
     Modeled Market Price Utility-Scale PV System Cost Model (PVSCM), 2024 Q1
     U.S. Department of Energy (DOE)
@@ -212,7 +217,7 @@ DEFAULTS = {
     # -----------------------------------------------------------------------
     "PVElectricalLabor": 0.25,       # hr/m2 — EBOS installation labor
     "PVConstructionLabor": 0.4,      # hr/m2 — SBOS installation labor
-    "ESSInstallLabor": 2.15,         # hr/kWh-cap — ESS installation labor
+    "ESSInstallLabor": 0.215,        # hr/kWh-cap — ESS installation labor
     "LaborBurdenRate": 0.54,         # fraction — labor burden (benefits, taxes)
     "Cost_Field_EBOSLabor": 33.00,   # $/hr — EBOS field labor rate
     "Cost_Field_SBOSLabor": 24.00,   # $/hr — SBOS field labor rate

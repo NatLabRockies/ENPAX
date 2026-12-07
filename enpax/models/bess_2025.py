@@ -1,6 +1,12 @@
 """
 bess.py — Standalone Battery Energy Storage System (BESS) Cost Model
 
+Note on ESS installation labor (Dec 2026):
+    ESS installation labor is updated from 2.15 to 0.215 hr/kWh-cap and the labor 
+    cost is calculated without multiplying by cabinet area, as a correction to the 
+    original assumption and after discussion with researchers that created the
+    cost model.
+
 CAPEX Cost based on:
     Cole, Wesley, Vignesh Ramasamy, and Merve Turan. 2025.
     Cost Projections for Utility-Scale Battery Storage: 2025 Update.
@@ -137,7 +143,7 @@ DEFAULTS = {
     #    Installation cost is normalized by container footprint area.
     # -----------------------------------------------------------------------
     "ESSInstallHourlyLabor": 27.5,  # $/hr — installation labor rate
-    "ESSInstallLabor": 2.15,        # hr/kWh-cap — labor hours per unit capacity
+    "ESSInstallLabor": 0.215,       # hr/kWh-cap — labor hours per unit capacity
     "LaborBurdenRate": 0.54,        # fraction — labor burden on top of base rate
 
     # -----------------------------------------------------------------------
@@ -379,7 +385,7 @@ class BESS2025CostModel(BaseCostModel):
         """
         cfg = self.config
         val = (cfg["ESSInstallHourlyLabor"] * cfg["ESSInstallLabor"]
-               * (1 + cfg["LaborBurdenRate"]) * self.area_per_kwh)
+               * (1 + cfg["LaborBurdenRate"]))
         return {"installation": val, "total_installation_per_kwh": val}
 
     def get_permitting_cost_breakdown(self) -> dict:
