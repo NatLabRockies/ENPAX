@@ -3,6 +3,12 @@ solar_bess_2025Q1.py — PV System Cost Model (PVSCM), utility-scale PV + ESS, 2
 
 Dollar year: 2024 USD (CPI-U = 313.7). All costs and outputs are in 2024 dollars.
 
+Note on ESS installation labor (Dec 2026):
+    ESS installation labor is calculated as 0.215 hr/kWh-cap x 27.5 $/hr x 
+    (1+labor burden) x CPI-U_2024 / CPI-U_2023 = $9.37/kWh-cap, as a correction to 
+    the original assumption and after discussion with researchers that created the 
+    cost model.
+
 Based on:
     Q1-2025 Solar Photovoltaic System Cost Benchmarks — PVSCM 2025, UPV 2025Q1
     U.S. Department of Energy (DOE)
@@ -241,7 +247,7 @@ DEFAULTS = {
     "Field_SiteManagementFixed": 1_654_000,  # $ — fixed on-site management cost
     "Cost_Field_SBOSLabor": 9.477,   # $/m2 — site prep, piers, trackers, modules
     "Cost_Field_EBOSLabor": 52.86,   # $/kWac — inverters, trenching, cabling, SCADA
-    "Cost_Field_ESSLabor": 68.33,    # $/kWh-cap — construction and electrical labor
+    "Cost_Field_ESSLabor": 9.37,    # $/kWh-cap — construction and electrical labor
     "Cost_Field_SiteManagement": 6.915,   # $/m2 (indirect)
     "Cost_Field_SitePrep": 6.838,    # $/m2 — grading, fencing, roads, buildings (indirect)
     "Cost_Field_EqpmtRental": 11.48, # $/m2 — equipment rental (indirect)
