@@ -65,3 +65,7 @@ include = [
     "enpax.models"
 ]
  
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# -v: show PASSED/FAILED for each test; -rA: list every outcome in the summary
+addopts = "-v -rA"

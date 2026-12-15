@@ -131,3 +131,8 @@ def test_registered_and_runs_from_config():
     assert tech.capex.total == pytest.approx(CORRECTED_MMP)
     assert tech.opex.annual_total == pytest.approx(CORRECTED_OM)
     assert tech.design.line_items["battery_capacity_mwdc"] == pytest.approx(60)
+
+
+if __name__ == "__main__":
+    # Allows `python tests/test_solar_bess_2025Q1.py` as well as `pytest`.
+    raise SystemExit(pytest.main([__file__, "-v", "-rA"]))
